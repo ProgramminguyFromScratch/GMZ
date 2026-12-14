@@ -248,7 +248,13 @@
             
             document.getElementById('list-view').innerHTML = filtered.map(lvl => `
                 <div class="level-entry" onclick="navigateToLevel('${lvl.id}')" style="--bg-image: url('${lvl.img}')">
-                    <img class="level-thumb" src="${lvl.img}" onerror="this.src='assets/thumbs/Noimageavailable.png'">
+                    <img
+                        class="level-thumb"
+                        src="${lvl.img}"
+                        loading="lazy"
+                        decoding="async"
+                        onerror="this.src='assets/thumbs/Noimageavailable.png'"
+                    >
                     <div class="level-rank">#${lvl.rank}</div>
                     <div class="level-info">
                         <div class="level-name">${lvl.name}${lvl.acronym ? ` <span style="font-size:0.7em; font-weight:700; color:var(--text-muted); letter-spacing:1px;">(${lvl.acronym})</span>` : ""}</div>
